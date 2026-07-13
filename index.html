@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Abdelaziz — Financial Reporting &amp; Investment Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F6F1;
+    --surface:#FFFFFF;
+    --surface-alt:#EFECE1;
+    --ink:#10202E;
+    --ink-soft:#4B5A66;
+    --ink-faint:#8B93A0;
+    --accent:#1F7A52;
+    --accent-deep:#144A32;
+    --accent-red:#A13D2C;
+    --line:#DAD6C9;
+    --space-1:.5rem;
+    --space-2:1rem;
+    --space-3:1.5rem;
+    --space-4:2.5rem;
+    --space-5:4rem;
+    --space-6:6rem;
+    --radius:4px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'IBM Plex Serif', serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--space-3);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    display:flex;
+    align-items:center;
+    gap:.6em;
+    margin-bottom:var(--space-2);
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  .rule{border:none; border-top:1px solid var(--line); margin:0;}
+  section{padding:var(--space-6) 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  /* ---------- Ticker tape ---------- */
+  .ticker-outer{
+    background:var(--ink);
+    color:var(--paper);
+    overflow:hidden;
+    white-space:nowrap;
+    position:sticky;
+    top:0;
+    z-index:50;
+    border-bottom:1px solid var(--accent-deep);
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:ticker 38s linear infinite;
+    padding:.5rem 0;
+  }
+  .ticker-track span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    padding:0 1.6rem;
+    border-right:1px solid rgba(247,246,241,.18);
+    color:#DCE7DF;
+  }
+  .ticker-track span.up{color:#6FCF97;}
+  @keyframes ticker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+  }
+
+  /* ---------- Masthead ---------- */
+  header.masthead{padding:var(--space-5) 0 var(--space-4);}
+  .masthead-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:var(--space-3);
+    flex-wrap:wrap;
+    margin-bottom:var(--space-4);
+  }
+  .doc-id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    color:var(--ink-faint);
+    letter-spacing:.06em;
+  }
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:.5em;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    background:var(--surface-alt);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:.4em .9em;
+  }
+  .status-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 0 rgba(31,122,82,.5);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(31,122,82,.45);}
+    70%{box-shadow:0 0 0 8px rgba(31,122,82,0);}
+    100%{box-shadow:0 0 0 0 rgba(31,122,82,0);}
+  }
+  .name-row{
+    display:flex;
+    align-items:baseline;
+    gap:var(--space-2);
+    flex-wrap:wrap;
+  }
+  h1.name{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700;}
+  .ticker-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1rem;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:.15em .55em;
+  }
+  .role-line{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    margin-top:.5rem;
+  }
+  .role-line strong{color:var(--ink); font-weight:600;}
+
+  .quote-strip{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--surface);
+    margin-top:var(--space-4);
+  }
+  .quote-cell{
+    padding:var(--space-2) var(--space-2);
+    border-right:1px solid var(--line);
+  }
+  .quote-cell:last-child{border-right:none;}
+  .quote-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.65rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    display:block;
+    margin-bottom:.35em;
+  }
+  .quote-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1rem;
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  .cta-row{
+    display:flex;
+    gap:var(--space-2);
+    flex-wrap:wrap;
+    margin-top:var(--space-4);
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.8rem;
+    letter-spacing:.04em;
+    text-decoration:none;
+    padding:.85em 1.4em;
+    border-radius:var(--radius);
+    border:1px solid var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:.5em;
+    transition:background .15s ease, color .15s ease, transform .1s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--accent-deep); border-color:var(--accent-deep); transform:translateY(-1px);}
+  .btn.ghost{background:transparent; color:var(--ink);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-1px);}
+
+  nav.subnav{
+    display:flex;
+    gap:var(--space-3);
+    flex-wrap:wrap;
+    padding:var(--space-2) 0;
+    border-top:1px solid var(--line);
+    margin-top:var(--space-4);
+  }
+  nav.subnav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+  }
+  nav.subnav a:hover{color:var(--accent-deep); border-color:var(--accent-deep);}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Trajectory ---------- */
+  .trajectory-svg{width:100%; height:auto; display:block; overflow:visible;}
+  .trajectory-line{
+    fill:none; stroke:var(--accent); stroke-width:2.5;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    transition:stroke-dashoffset 1.6s ease;
+  }
+  .in .trajectory-line{stroke-dashoffset:0;}
+  .trajectory-node{fill:var(--paper); stroke:var(--accent); stroke-width:2.5; opacity:0; transition:opacity .4s ease;}
+  .in .trajectory-node{opacity:1;}
+  .trajectory-node.current{fill:var(--accent);}
+  .trajectory-labels{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:var(--space-1);
+    margin-top:var(--space-2);
+  }
+  .traj-label{font-size:.8rem;}
+  .traj-label .t-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.68rem;
+    color:var(--ink-faint);
+    display:block;
+    letter-spacing:.03em;
+  }
+  .traj-label .t-role{font-weight:600; margin-top:.15em; display:block;}
+  .traj-label .t-org{color:var(--ink-soft); font-size:.78rem;}
+
+  /* ---------- Overview ---------- */
+  .overview-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5); align-items:start;}
+  .overview-text p{font-size:1.05rem; color:var(--ink-soft); max-width:56ch;}
+  .overview-text p strong{color:var(--ink);}
+  .highlight-list{list-style:none; margin:var(--space-3) 0 0; padding:0; display:grid; gap:.9rem;}
+  .highlight-list li{
+    display:flex; gap:.8em; font-size:.95rem; color:var(--ink-soft);
+    padding-left:0;
+  }
+  .highlight-list li::before{
+    content:"—"; color:var(--accent); font-weight:600; flex-shrink:0;
+  }
+
+  /* ---------- Experience ---------- */
+  .job{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:var(--space-4);
+    padding:var(--space-4) 0;
+  }
+  .job + .job{border-top:1px solid var(--line);}
+  .job-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.78rem;
+    color:var(--ink-faint);
+    letter-spacing:.03em;
+    padding-top:.2rem;
+  }
+  .job-title{font-size:1.3rem; font-weight:600; margin-bottom:.15rem;}
+  .job-org{color:var(--accent-deep); font-weight:600; font-size:.95rem; margin-bottom:1rem;}
+  .job ul{margin:0 0 1rem; padding-left:1.1rem;}
+  .job li{margin-bottom:.45rem; color:var(--ink-soft);}
+  .tags{display:flex; gap:.5rem; flex-wrap:wrap;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.68rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    background:var(--surface-alt);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:.3em .8em;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Portfolio / Exhibits ---------- */
+  .exhibit-intro{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-3); margin-bottom:var(--space-4);}
+  .exhibit-intro p{color:var(--ink-soft); max-width:52ch; margin:.5rem 0 0;}
+  .exhibit-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:var(--space-3);}
+  .exhibit-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:var(--space-3);
+    text-decoration:none;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-2);
+    transition:border-color .15s ease, transform .1s ease;
+  }
+  .exhibit-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .exhibit-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .exhibit-type{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:.3em .7em;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .exhibit-type.xlsx{color:var(--accent-deep); border-color:var(--accent);}
+  .exhibit-type.pdf{color:var(--accent-red); border-color:var(--accent-red);}
+  .exhibit-icon{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:1.4rem;
+    color:var(--ink-faint);
+  }
+  .exhibit-name{font-weight:600; font-size:1.05rem;}
+  .exhibit-desc{color:var(--ink-soft); font-size:.9rem; flex-grow:1;}
+  .exhibit-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    display:flex; align-items:center; gap:.4em;
+  }
+  .exhibit-folder-cta{
+    margin-top:var(--space-4);
+    display:flex; align-items:center; justify-content:space-between;
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    padding:var(--space-3);
+    flex-wrap:wrap;
+    gap:var(--space-2);
+  }
+  .exhibit-folder-cta .note{color:var(--ink-soft); font-size:.9rem;}
+
+  /* ---------- Education ---------- */
+  .edu-card{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:var(--space-4);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:var(--space-4);
+    align-items:center;
+  }
+  .gpa-block{text-align:center; padding-right:var(--space-4); border-right:1px solid var(--line);}
+  .gpa-num{font-family:'IBM Plex Mono', monospace; font-size:2.6rem; font-weight:600; color:var(--accent-deep); line-height:1;}
+  .gpa-tag{font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin-top:.4rem;}
+  .edu-name{font-size:1.25rem; font-weight:600;}
+  .edu-sub{color:var(--ink-soft); margin-top:.2rem;}
+  .edu-date{font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:var(--ink-faint); margin-top:.6rem;}
+  .school-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-3);
+    padding-top:var(--space-3); margin-top:var(--space-3); border-top:1px dashed var(--line);
+    flex-wrap:wrap;
+  }
+  .school-row .name{font-weight:600;}
+  .school-row .detail{color:var(--ink-soft); font-size:.9rem;}
+
+  /* ---------- Skills ---------- */
+  .skills-cols{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5);}
+  .skills-col h3{font-size:1rem; font-family:'IBM Plex Mono', monospace; letter-spacing:.05em; text-transform:uppercase; margin-bottom:var(--space-2); color:var(--ink);}
+  .chip-set{display:flex; flex-wrap:wrap; gap:.6rem;}
+  .chip{
+    font-size:.85rem;
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:var(--radius);
+    padding:.55em 1em;
+    color:var(--ink-soft);
+  }
+  .chip::before{content:"▸ "; color:var(--accent);}
+
+  /* ---------- Track record ---------- */
+  .track-item{display:flex; gap:var(--space-3); padding:var(--space-2) 0; align-items:flex-start;}
+  .track-item + .track-item{border-top:1px solid var(--line);}
+  .track-date{font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:var(--ink-faint); width:100px; flex-shrink:0; padding-top:.2rem;}
+  .track-body strong{display:block; margin-bottom:.15rem;}
+  .track-body span{color:var(--ink-soft); font-size:.92rem;}
+
+  /* ---------- Disclosures ---------- */
+  .disclosure-box{
+    background:var(--surface-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:var(--space-3);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.78rem;
+    color:var(--ink-soft);
+    line-height:1.9;
+  }
+  .disclosure-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-2) var(--space-3);}
+  .disclosure-grid dt{color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; font-size:.65rem;}
+  .disclosure-grid dd{margin:0 0 .8rem; color:var(--ink);}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:var(--space-5); align-items:center;}
+  .contact-links{display:grid; gap:.9rem;}
+  .contact-link{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1em 1.2em;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--surface);
+    text-decoration:none;
+    color:var(--ink);
+    transition:border-color .15s ease, transform .1s ease;
+  }
+  .contact-link:hover{border-color:var(--accent); transform:translateX(3px);}
+  .contact-link .label{font-family:'IBM Plex Mono', monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint);}
+  .contact-link .value{font-weight:600; margin-top:.2rem;}
+  .contact-link .arrow{color:var(--accent); font-family:'IBM Plex Mono', monospace;}
+
+  footer{
+    padding:var(--space-4) 0;
+    text-align:center;
+  }
+  footer p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    color:var(--ink-faint);
+    letter-spacing:.04em;
+  }
+
+  @media (max-width: 860px){
+    .overview-grid, .skills-cols, .contact-grid, .exhibit-grid{grid-template-columns:1fr;}
+    .quote-strip{grid-template-columns:repeat(2,1fr);}
+    .quote-cell:nth-child(2n){border-right:none;}
+    .quote-cell{border-bottom:1px solid var(--line);}
+    .job{grid-template-columns:1fr; gap:var(--space-1);}
+    .job-date{padding-top:0;}
+    .edu-card{grid-template-columns:1fr;}
+    .gpa-block{border-right:none; border-bottom:1px solid var(--line); padding:0 0 var(--space-3); margin-bottom:var(--space-3);}
+    .trajectory-labels{grid-template-columns:repeat(3,1fr); row-gap:var(--space-3);}
+    .disclosure-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width: 520px){
+    .trajectory-labels{grid-template-columns:repeat(2,1fr);}
+    .disclosure-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker-outer">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="up">FINANCIAL REPORTING ▲</span>
+    <span>VALUATION &amp; DUE DILIGENCE</span>
+    <span class="up">FINANCIAL MODELING ▲</span>
+    <span>VARIANCE ANALYSIS</span>
+    <span class="up">PORTFOLIO ANALYSIS ▲</span>
+    <span>MS EXCEL / OFFICE 365</span>
+    <span class="up">MARKET &amp; INDUSTRY RESEARCH ▲</span>
+    <span>CASH FLOW MANAGEMENT</span>
+    <span class="up">CFA COMPETITION 22/23 — TEAM LEAD ▲</span>
+    <span>KSA LISTED-EQUITY COVERAGE</span>
+    <span class="up">FINANCIAL REPORTING ▲</span>
+    <span>VALUATION &amp; DUE DILIGENCE</span>
+    <span class="up">FINANCIAL MODELING ▲</span>
+    <span>VARIANCE ANALYSIS</span>
+    <span class="up">PORTFOLIO ANALYSIS ▲</span>
+    <span>MS EXCEL / OFFICE 365</span>
+    <span class="up">MARKET &amp; INDUSTRY RESEARCH ▲</span>
+    <span>CASH FLOW MANAGEMENT</span>
+    <span class="up">CFA COMPETITION 22/23 — TEAM LEAD ▲</span>
+    <span>KSA LISTED-EQUITY COVERAGE</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <div class="doc-id">CAREER BRIEF · No. OA‑2026‑07 · CAIRO, EG</div>
+      <div class="status-badge"><span class="status-dot"></span> Open to opportunities</div>
+    </div>
+
+    <div class="eyebrow">Initiation of Coverage</div>
+    <div class="name-row">
+      <h1 class="name">Omar Abdelaziz</h1>
+      <span class="ticker-code">OA · FIN</span>
+    </div>
+    <p class="role-line">Financial Reporting Analyst at <strong>Argaam Investments</strong> — building a career across financial reporting, valuation, and investment analysis.</p>
+
+    <div class="quote-strip">
+      <div class="quote-cell">
+        <span class="quote-label">Experience</span>
+        <span class="quote-value">1+ yrs</span>
+      </div>
+      <div class="quote-cell">
+        <span class="quote-label">Field</span>
+        <span class="quote-value">Finance &amp; Investment</span>
+      </div>
+      <div class="quote-cell">
+        <span class="quote-label">Cumulative GPA</span>
+        <span class="quote-value">3.86 — Excellent</span>
+      </div>
+      <div class="quote-cell">
+        <span class="quote-label">Languages</span>
+        <span class="quote-value">AR (native) · EN (C1)</span>
+      </div>
+      <div class="quote-cell">
+        <span class="quote-label">Based in</span>
+        <span class="quote-value">Cairo, Egypt</span>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:oa48666@gmail.com">Email Omar →</a>
+      <a class="btn ghost" href="https://1drv.ms/f/c/1B37A57299580728/IgBopX3At9gKT5SUU2pgdyOZASW4kuX6FOab4C57yNXC14Q" target="_blank" rel="noopener">View Portfolio (Excel &amp; PDF)</a>
+      <a class="btn ghost" href="tel:+201223148733">Call: +20 122 314 8733</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/omar-abdelaziz-416948216" target="_blank" rel="noopener">LinkedIn Profile</a>
+    </div>
+
+    <nav class="subnav">
+      <a href="#overview">Overview</a>
+      <a href="#trajectory">Trajectory</a>
+      <a href="#experience">Experience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#track-record">Track Record</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- TRAJECTORY -->
+  <section id="trajectory">
+    <div class="wrap reveal">
+      <div class="eyebrow">Career Trajectory</div>
+      <h2 style="font-size:1.6rem; margin-bottom:1.5rem;">Two years, five roles, one consistent direction: toward financial analysis.</h2>
+
+      <svg class="trajectory-svg" viewBox="0 0 1000 260" preserveAspectRatio="none">
+        <polyline class="trajectory-line" points="40,210 265,175 490,130 715,85 960,35"></polyline>
+        <circle class="trajectory-node" cx="40" cy="210" r="7"></circle>
+        <circle class="trajectory-node" cx="265" cy="175" r="7"></circle>
+        <circle class="trajectory-node" cx="490" cy="130" r="7"></circle>
+        <circle class="trajectory-node" cx="715" cy="85" r="7"></circle>
+        <circle class="trajectory-node current" cx="960" cy="35" r="8"></circle>
+      </svg>
+
+      <div class="trajectory-labels">
+        <div class="traj-label">
+          <span class="t-date">JUL 2023 – DEC 2023</span>
+          <span class="t-role">Customer Service</span>
+          <span class="t-org">Concentrix</span>
+        </div>
+        <div class="traj-label">
+          <span class="t-date">JAN 2024 – OCT 2024</span>
+          <span class="t-role">Customer Service</span>
+          <span class="t-org">Teleperformance</span>
+        </div>
+        <div class="traj-label">
+          <span class="t-date">SEP 2024 – OCT 2024</span>
+          <span class="t-role">Investment Dept. Intern</span>
+          <span class="t-org">Mobica</span>
+        </div>
+        <div class="traj-label">
+          <span class="t-date">OCT 2024 – SEP 2025</span>
+          <span class="t-role">Junior Investment Analyst</span>
+          <span class="t-org">Mobica</span>
+        </div>
+        <div class="traj-label">
+          <span class="t-date">OCT 2025 – PRESENT</span>
+          <span class="t-role">Financial Reporting Analyst</span>
+          <span class="t-org">Argaam Investments</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="wrap reveal overview-grid">
+      <div class="overview-text">
+        <div class="eyebrow">Profile Overview</div>
+        <p>Finance professional with <strong>over one year of experience</strong> in financial reporting, analysis, and investment research. Skilled in preparing reports, analyzing actual results, identifying trends, and supporting decision-making through financial insights.</p>
+        <p>Experienced in <strong>financial modeling, valuation, and performance analysis</strong>, with strong Excel skills and a solid academic background in Finance and Investment. Currently looking to grow in a dynamic role that combines finance, reporting, and analytical support.</p>
+      </div>
+      <ul class="highlight-list">
+        <li>Writes quarterly performance updates for listed companies in Saudi Arabia at Argaam Investments.</li>
+        <li>Ran full due diligence and valuation work on early-stage startups as a Junior Investment Analyst at Mobica.</li>
+        <li>Built demo portfolios and valuation models covering names like Palantir, Broadcom, and Arabian Cement Company.</li>
+        <li>Graduated top of class with a 3.86 cumulative GPA in Finance and Investment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap reveal">
+      <div class="eyebrow">Coverage Notes — Professional Experience</div>
+
+      <div class="job">
+        <div class="job-date">OCT 2025 —<br>PRESENT</div>
+        <div>
+          <div class="job-title">Financial Reporting Analyst</div>
+          <div class="job-org">Argaam Investments</div>
+          <ul>
+            <li>Performs financial reporting, analyzes financial data, and creates financial models for decision support.</li>
+            <li>Gathers and analyzes financial information, industry trends, and economic conditions to assess likely effects on company and sector performance.</li>
+            <li>Writes quarterly update reports for listed companies in Saudi Arabia.</li>
+            <li>Reports on financial performance and prepares materials for regular leadership reviews.</li>
+            <li>Performs variance analysis on past results, identifies trends, and recommends improvements.</li>
+          </ul>
+          <div class="tags"><span class="tag">Financial Reporting</span><span class="tag">Equity Research</span><span class="tag">Variance Analysis</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-date">OCT 2024 —<br>SEP 2025</div>
+        <div>
+          <div class="job-title">Junior Investment Analyst</div>
+          <div class="job-org">Mobica</div>
+          <ul>
+            <li>Prepared weekly and monthly reports on portfolio performance, market trends, and risk exposure.</li>
+            <li>Conducted full due diligence on startups, covering financial health, business model viability, and growth potential.</li>
+            <li>Collaborated across Legal, HR, and Operations to keep startups compliant with regulatory and employment requirements.</li>
+            <li>Tracked startup progress, validated milestones, and refined financial projections for long-term feasibility.</li>
+            <li>Maintained investment liquidity records, tracking capital deployment and returns.</li>
+            <li>Led evaluation of new investment opportunities, including risk assessment and funding strategy.</li>
+          </ul>
+          <div class="tags"><span class="tag">Valuation &amp; Due Diligence</span><span class="tag">Portfolio Analysis</span><span class="tag">Cash Flow Management</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-date">SEP 2024 —<br>OCT 2024</div>
+        <div>
+          <div class="job-title">Investment Department Intern</div>
+          <div class="job-org">Mobica</div>
+          <ul>
+            <li>Helped structure a demo investment portfolio, allocating weights across fixed assets and equities.</li>
+            <li>Conducted valuation analysis using financial models for Palantir, Broadcom, and Arabian Cement Company.</li>
+            <li>Gained hands-on experience in portfolio optimization and asset allocation strategy.</li>
+          </ul>
+          <div class="tags"><span class="tag">Portfolio Optimization</span><span class="tag">Valuation Modeling</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-date">JAN 2024 —<br>OCT 2024</div>
+        <div>
+          <div class="job-title">Customer Service</div>
+          <div class="job-org">Teleperformance — 5th Settlement</div>
+          <ul>
+            <li>Handled rebookings and navigated the Amadeus system for airline reservations.</li>
+            <li>Managed voluntary and involuntary cases: cancellations, refunds, rebooking, and general reservations.</li>
+          </ul>
+          <div class="tags"><span class="tag">Client Operations</span><span class="tag">Amadeus Systems</span></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-date">JUL 2023 —<br>DEC 2023</div>
+        <div>
+          <div class="job-title">Customer Service</div>
+          <div class="job-org">Concentrix — Smart Village</div>
+          <ul>
+            <li>Supported candidates applying for Warehouse and Sortation Operative positions.</li>
+            <li>Navigated the Salesforce platform to manage applications.</li>
+          </ul>
+          <div class="tags"><span class="tag">Candidate Support</span><span class="tag">Salesforce</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO / EXHIBITS -->
+  <section id="portfolio">
+    <div class="wrap reveal">
+      <div class="exhibit-intro">
+        <div>
+          <div class="eyebrow">Portfolio — Supporting Exhibits</div>
+          <h2 style="font-size:1.6rem;">The models and reports behind the roles above.</h2>
+          <p>Financial models, valuation workbooks, and written reports produced across these roles — shared as Excel and PDF files.</p>
+        </div>
+      </div>
+
+      <div class="exhibit-grid">
+        <a class="exhibit-card" href="https://1drv.ms/f/c/1B37A57299580728/IgBopX3At9gKT5SUU2pgdyOZASW4kuX6FOab4C57yNXC14Q" target="_blank" rel="noopener">
+          <div class="exhibit-top">
+            <span class="exhibit-icon">XLS</span>
+            <span class="exhibit-type xlsx">Excel</span>
+          </div>
+          <div class="exhibit-name">Financial Models &amp; Valuation Workbooks</div>
+          <p class="exhibit-desc">Spreadsheet work — financial modeling, valuation, and portfolio analysis built during investment and reporting work.</p>
+          <span class="exhibit-cta">Open in folder →</span>
+        </a>
+
+        <a class="exhibit-card" href="https://1drv.ms/f/c/1B37A57299580728/IgBopX3At9gKT5SUU2pgdyOZASW4kuX6FOab4C57yNXC14Q" target="_blank" rel="noopener">
+          <div class="exhibit-top">
+            <span class="exhibit-icon">PDF</span>
+            <span class="exhibit-type pdf">PDF</span>
+          </div>
+          <div class="exhibit-name">Written Reports &amp; Analysis</div>
+          <p class="exhibit-desc">Reporting and research write-ups — financial performance updates, due diligence notes, and analysis summaries.</p>
+          <span class="exhibit-cta">Open in folder →</span>
+        </a>
+      </div>
+
+      <div class="exhibit-folder-cta">
+        <span class="note">Everything lives in one shared folder — models, workbooks, and reports.</span>
+        <a class="btn primary" href="https://1drv.ms/f/c/1B37A57299580728/IgBopX3At9gKT5SUU2pgdyOZASW4kuX6FOab4C57yNXC14Q" target="_blank" rel="noopener">Open Full Portfolio →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap reveal">
+      <div class="eyebrow">Fundamentals — Education</div>
+      <div class="edu-card">
+        <div class="gpa-block">
+          <div class="gpa-num">3.86</div>
+          <div class="gpa-tag">Cumulative GPA<br>Excellent</div>
+        </div>
+        <div>
+          <div class="edu-name">Egyptian Chinese University (ECU)</div>
+          <div class="edu-sub">Faculty of Economics &amp; International Trade — Bachelor's Degree, Finance &amp; Investment</div>
+          <div class="edu-date">OCT 2019 – JUN 2023</div>
+
+          <div class="school-row">
+            <span class="name">Modern School of Egypt 2000 (MSE)</span>
+            <span class="detail">Thanaweya Amma — 80%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap reveal">
+      <div class="eyebrow">Key Metrics — Skills &amp; Competencies</div>
+      <div class="skills-cols">
+        <div class="skills-col">
+          <h3>Technical &amp; Analytical</h3>
+          <div class="chip-set">
+            <span class="chip">Financial Reporting</span>
+            <span class="chip">Financial Modeling</span>
+            <span class="chip">Valuation &amp; Due Diligence</span>
+            <span class="chip">Variance Analysis</span>
+            <span class="chip">Portfolio Analysis</span>
+            <span class="chip">Market &amp; Industry Research</span>
+            <span class="chip">MS Excel / Office 365</span>
+          </div>
+        </div>
+        <div class="skills-col">
+          <h3>Professional &amp; Interpersonal</h3>
+          <div class="chip-set">
+            <span class="chip">Works Well Under Pressure</span>
+            <span class="chip">Leadership</span>
+            <span class="chip">Cooperation &amp; Responsibility</span>
+            <span class="chip">Fast Learner</span>
+            <span class="chip">Presentation Skills</span>
+            <span class="chip">Time Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK RECORD -->
+  <section id="track-record">
+    <div class="wrap reveal">
+      <div class="eyebrow">Track Record — Competitions &amp; Leadership</div>
+      <div class="track-item">
+        <div class="track-date mono">2022 / 2023</div>
+        <div class="track-body">
+          <strong>CFA Internal Competition — Team Leader</strong>
+          <span>Led the team through the CFA internal competition as team leader.</span>
+        </div>
+      </div>
+      <div class="track-item">
+        <div class="track-date mono">2023 / 2024</div>
+        <div class="track-body">
+          <strong>CFA Internal Competition — Volunteer</strong>
+          <span>Returned to volunteer and support the following year's competition.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLOSURES -->
+  <section id="disclosures">
+    <div class="wrap reveal">
+      <div class="eyebrow">Disclosures</div>
+      <div class="disclosure-box">
+        <dl class="disclosure-grid">
+          <div>
+            <dt>Nationality</dt><dd>Egyptian</dd>
+            <dt>Place of Birth</dt><dd>Cairo</dd>
+          </div>
+          <div>
+            <dt>Languages</dt><dd>Arabic (Native), English (C1)</dd>
+            <dt>Marital Status</dt><dd>Single</dd>
+          </div>
+          <div>
+            <dt>Military Status</dt><dd>Exempted</dd>
+            <dt>Gender</dt><dd>Male</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap reveal contact-grid">
+      <div>
+        <div class="eyebrow">Initiate Contact</div>
+        <h2 style="font-size:2rem; max-width:14ch;">Let's talk about where I can add value.</h2>
+        <p style="color:var(--ink-soft); max-width:44ch; margin-top:1rem;">Open to roles in financial reporting, investment analysis, and equity research. Reach out directly — I reply quickly.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:oa48666@gmail.com">
+          <span><span class="label">Email</span><span class="value" style="display:block;">oa48666@gmail.com</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-link" href="tel:+201223148733">
+          <span><span class="label">Mobile</span><span class="value" style="display:block;">+20 122 314 8733</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/omar-abdelaziz-416948216" target="_blank" rel="noopener">
+          <span><span class="label">LinkedIn</span><span class="value" style="display:block;">/in/omar-abdelaziz-416948216</span></span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 OMAR ABDELAZIZ · CAIRO, EGYPT · PREPARED INDEPENDENTLY · <span id="clock"></span></p>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Live Cairo time in footer
+  function updateClock(){
+    const el = document.getElementById('clock');
+    if(!el) return;
+    try{
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        hour: '2-digit', minute: '2-digit',
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+      el.textContent = fmt.format(new Date()) + ' CAIRO TIME';
+    }catch(e){
+      el.textContent = new Date().toLocaleString();
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000 * 30);
+</script>
+
+</body>
+</html>
